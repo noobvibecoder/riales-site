@@ -147,3 +147,45 @@
   .mobile-menu-panel .country-switcher > summary::after { margin-left: auto; }
   .mobile-menu-panel .country-options { position: static; width: auto; max-height: none; margin-top: 0.3rem; padding: 0; border: 0; box-shadow: none; }
 }
+
+.records-screens {
+  max-width: 52rem;
+  margin: 2rem auto 0;
+}
+
+.records-screens > summary {
+  width: fit-content;
+  margin-inline: auto;
+  padding: .75rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 2rem;
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.records-screens > summary:focus-visible,
+.records-screens a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.records-screens .phone-gallery {
+  margin-top: 1.5rem;
+}
+
+.records-screens figure {
+  margin: 0;
+  text-align: center;
+}
+
+.records-screens figcaption {
+  margin-bottom: .75rem;
+  font-weight: 700;
+}
+
+.records-screens .device-mockup {
+  --device-width: min(100%, 19rem);
+  display: block;
+  margin-inline: auto;
+}
