@@ -6,20 +6,27 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: Sora;
+  src: url("/assets/fonts/sora/Sora-VariableFont_wght.ttf") format("truetype");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --bg: #f5f7f8;
   --bg-soft: #f3f5f6;
-  --ink: #00111c;
-  --muted: #536675;
+  --ink: #052c2b;
+  --muted: #375352;
   --muted-strong: #263b48;
   --panel: #ffffff;
   --panel-2: #f3f5f6;
   --panel-3: #e7ecee;
   --line: rgba(0, 17, 28, 0.12);
   --line-strong: rgba(0, 17, 28, 0.2);
-  --brand: #00111c;
-  --brand-solid: #00111c;
+  --brand: #052c2b;
+  --brand-solid: #052c2b;
   --brand-strong: #00111c;
   --blue: #00111c;
   --cyan: #008a83;
@@ -47,7 +54,7 @@ body {
   min-height: 100vh;
   margin: 0;
   overflow-x: hidden;
-  background: #ffffff;
+  background: #fbfaf4;
   color: var(--ink);
 }
 
@@ -74,7 +81,7 @@ p {
   min-height: 4.6rem;
   padding: 0.85rem clamp(1rem, 4vw, 3rem);
   border-bottom: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.9);
+  background: #fbfaf4f5;
   backdrop-filter: blur(20px);
 }
 
@@ -3584,4 +3591,63 @@ h1 {
   .pricing-plans {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* Shared keyboard, navigation and reading styles for the public pages. */
+[hidden] { display: none !important; }
+:root { --teal: #006e67; }
+html { scroll-padding-top: .75rem; }
+main:focus, .hero-actions:focus, .country-picker:focus { outline: none; }
+:where(a, summary, button, input, select, [tabindex]):focus-visible {
+  outline: 3px solid #008a83;
+  outline-offset: 4px;
+}
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.site-header { padding-inline: max(4vw, (100% - 78rem) / 2); min-height: 4.25rem; padding-block: .7rem; }
+.nav { gap: .18rem; font-size: clamp(.84rem, 1.13vw, .94rem); font-weight: 620; }
+.nav > a:not(.nav-cta) { padding-inline: clamp(.55rem,1vw,1rem); }
+.nav > a:not(.nav-cta):is(:hover, [aria-current="location"]) { background: #eaf7f4; color: var(--teal); }
+.nav .nav-cta { border-radius: .7rem; min-height: 2.75rem; display: inline-flex; align-items: center; }
+.nav .nav-cta:hover, .regional .button:hover, .pricing-plan-pro .pricing-plan-action:hover { background: var(--teal); }
+.mobile-menu-panel {
+  min-width: 0;
+  width: min(21rem, 92vw);
+  padding: .55rem;
+  max-height: calc(100dvh - 5.5rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: white;
+  box-shadow: 0 20px 50px #001c2f26;
+}
+.mobile-menu-panel > a { display: flex; align-items: center; min-height: 2.95rem; border-radius: .6rem; }
+.mobile-menu-panel > a[href="#descargar"] { background: var(--ink); color: white; justify-content: center; }
+.mobile-menu > summary { padding-inline: .65rem; border-radius: .65rem; font-weight: 750; }
+.mobile-menu[open] > summary { color: var(--teal); }
+.mobile-menu[open] > summary::before {
+  height: 1rem;
+  box-shadow: none;
+  background: linear-gradient(45deg, transparent 44%, currentColor 45% 55%, transparent 56%),
+              linear-gradient(-45deg, transparent 44%, currentColor 45% 55%, transparent 56%);
+}
+h1, .page-hero h1, .guide-feature h2 {
+  font-family: Sora, Manrope, sans-serif;
+  letter-spacing: -.055em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.content a, .legal-card, .footer, .page-hero { overflow-wrap: anywhere; }
+.footer-legal-links a, .footer-contact-row > a { display: inline-flex; align-items: center; min-height: 2.5rem; }
+.footer a:focus-visible, .country-home-footer a:focus-visible { outline-color: #81efda; }
+@media (max-width: 720px) {
+  .site-header { padding: .55rem 4vw; min-height: 4rem; }
+  .site-header .brand-logo { width: min(33vw,7.5rem); }
+  .page-hero h1 { font-size: clamp(2rem,8.8vw,3.4rem); }
+  .footer .footer-brand-row, .footer .footer-bottom { width: 100%; }
+  .footer .footer-contact-row, .footer .footer-legal-links { display:flex; flex-wrap:wrap; justify-content:center; gap:0 1rem; }
+  .footer .footer-legal-links a + a { border-left: none; padding-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
 }

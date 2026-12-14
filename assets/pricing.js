@@ -1,34 +1,18 @@
 (() => {
-  const pricingCard = document.querySelector('[data-pricing-card]');
-  const billingToggle = document.querySelector('[data-billing-toggle]');
+  const plans = document.querySelector('[data-pricing-card]');
+  const controls = document.querySelector('.pricing-toolbar');
+  if (!plans || !controls) return;
 
-  if (!pricingCard || !billingToggle) {
-    return;
-  }
-
-  billingToggle.disabled = false;
-
-  const billingSwitch = billingToggle.closest('.billing-switch');
-  const billingTextNodes = pricingCard.querySelectorAll('[data-monthly][data-annual]');
-
-  const applyBilling = (billing) => {
-    pricingCard.dataset.billing = billing;
-    billingToggle.checked = billing === 'annual';
-    if (billingSwitch) {
-      billingSwitch.dataset.billing = billing;
-    }
-
-    billingTextNodes.forEach((node) => {
-      const nextText = node.dataset[billing];
-      if (nextText) {
-        node.textContent = nextText;
-      }
+  const options = [...controls.querySelectorAll('[data-billing-toggle]')];
+  const amounts = [...plans.querySelectorAll('[data-monthly][data-annual]')];
+  for (const button of options) {
+    button.addEventListener('click', () => {
+      const period = button.dataset.billingToggle;
+      if (plans.dataset.billing === period) return;
+      plans.dataset.billing = period;
+      for (const node of amounts) node.textContent = node.dataset[period];
+      for (const option of options) option.setAttribute('aria-pressed', String(option === button));
     });
-  };
-
-  billingToggle.addEventListener('change', () => {
-    applyBilling(billingToggle.checked ? 'annual' : 'monthly');
-  });
-
-  applyBilling(billingToggle.checked ? 'annual' : 'monthly');
+  }
+  controls.hidden = false;
 })();

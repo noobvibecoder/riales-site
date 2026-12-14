@@ -97,3 +97,18 @@
   .guide-navigation ol { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.guides-intro { max-width: 57rem; padding-block: clamp(2rem,5.5vw,4rem) 2.5rem; }
+.guides-intro h1, .guide-hero h1 {
+  max-width: none; font-size: clamp(2.15rem,5vw,3.85rem); text-wrap: balance;
+}
+.guides-intro .eyebrow { color: var(--guide-teal); }
+.guides-page #contenido { scroll-margin-top: 5rem; }
+.guide-figure figcaption, .guide-figure figcaption > a, .guide-feature-visual figcaption { font-size: .82rem; }
+.guide-figure figcaption > a { display: inline-flex; min-height: 2.75rem; align-items: center; }
+@media (max-width: 720px) {
+  .guide-hero-layout { gap: 1rem; }
+  .guide-breadcrumb { margin-bottom: 2rem; }
+  .guide-navigation a { padding-block: .75rem; }
+  .guides-intro > p:last-child, .guide-lead { font-size: 1rem; }
+}

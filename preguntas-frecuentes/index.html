@@ -122,7 +122,7 @@
           "name": "¿Puedo crear metas de ahorro?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sí. Podés definir una meta, establecer una fecha y decidir cuánto querés aportar. Las metas de ahorro están incluidas en el plan Gratis y te ayudan a darle un propósito al dinero que vas reservando. Consultá las funciones incluidas en nuestros \u003ca href=\"/#paises\"\u003eplanes\u003c/a\u003e."
+            "text": "Sí. Podés definir una meta, establecer una fecha y decidir cuánto querés aportar. Las metas de ahorro están incluidas en el plan Gratis y te ayudan a darle un propósito al dinero que vas reservando. Consultá las funciones incluidas en nuestros \u003ca href=\"/#precios\"\u003eplanes\u003c/a\u003e."
           }
         },
         {
@@ -154,8 +154,11 @@
   ]
 }
     </script>
-    <link rel="stylesheet" href="/assets/site.css?v=20261114faq" />
-    <link rel="stylesheet" href="/assets/faq.css?v=20261114a" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="preload" href="/assets/fonts/manrope/Manrope-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="/assets/site.css?v=4b5859fcf5cb" />
+    <link rel="stylesheet" href="/assets/faq.css?v=414dc0faecab" />
+    <script src="/assets/faq.js?v=ab3907a6c695" defer></script>
   </head>
   <body class="faq-page">
     <!-- Google Tag Manager (noscript) -->
@@ -175,6 +178,11 @@
         <h1 id="faq-title">Preguntas frecuentes.</h1>
         <p>Conocé RIALES, sus planes y las herramientas para organizar tu dinero.</p>
       </section>
+      <div class="faq-search" role="search" hidden>
+        <label for="question-filter">Buscar en preguntas frecuentes</label>
+        <input id="question-filter" type="search" autocomplete="off" placeholder="Buscar por tema" />
+        <p role="status"></p>
+      </div>
       <section class="faq-list" id="preguntas" aria-label="Preguntas y respuestas sobre RIALES" tabindex="-1">
         <details class="faq-item" id="que-es-riales" open>
           <summary><span class="faq-number" aria-hidden="true">01</span><h2>¿Qué es RIALES y para qué sirve?</h2><span class="faq-toggle" aria-hidden="true"></span></summary>
@@ -210,7 +218,7 @@
         </details>
         <details class="faq-item" id="metas-ahorro">
           <summary><span class="faq-number" aria-hidden="true">09</span><h2>¿Puedo crear metas de ahorro?</h2><span class="faq-toggle" aria-hidden="true"></span></summary>
-          <div class="faq-answer"><p>Sí. Podés definir una meta, establecer una fecha y decidir cuánto querés aportar. Las metas de ahorro están incluidas en el plan Gratis y te ayudan a darle un propósito al dinero que vas reservando. Consultá las funciones incluidas en nuestros <a href="/#paises">planes</a>.</p></div>
+          <div class="faq-answer"><p>Sí. Podés definir una meta, establecer una fecha y decidir cuánto querés aportar. Las metas de ahorro están incluidas en el plan Gratis y te ayudan a darle un propósito al dinero que vas reservando. Consultá las funciones incluidas en nuestros <a href="/#precios">planes</a>.</p></div>
         </details>
         <details class="faq-item" id="sms-bancarios">
           <summary><span class="faq-number" aria-hidden="true">10</span><h2>¿Cómo funciona el registro de gastos desde SMS bancarios?</h2><span class="faq-toggle" aria-hidden="true"></span></summary>
